@@ -4,6 +4,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-gold: var(--gold);
+  --color-streak: var(--streak);
+  --color-ink: var(--ink);
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --shadow-pop: 0 4px 0 0 var(--pop-shadow);
+  --shadow-card: 0 2px 0 0 var(--border);
+  --animate-pop-in: pop-in 0.25s ease-out;
+  --animate-cheer: cheer 0.5s ease-out;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cheer {
+  0% { transform: scale(0.8) rotate(-6deg); }
+  60% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@utility btn-pop {
+  box-shadow: 0 4px 0 0 var(--pop-shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--pop-shadow);
+  }
+}
+
+
 /*
  * Design system definition.
  *
