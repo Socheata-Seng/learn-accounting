@@ -1,0 +1,24 @@
+import type { Question, Skill } from "@/lib/types";
+import { accountingEquation } from "./skills/accounting-equation";
+import { debitCredit } from "./skills/debit-credit";
+import { journalEntries } from "./skills/journal-entries";
+import { placeholderSkills } from "./skills/placeholders";
+
+/** Ordered skill tree. Order defines unlock sequence. */
+export const SKILLS: Skill[] = [
+  accountingEquation,
+  debitCredit,
+  journalEntries,
+  ...placeholderSkills,
+];
+
+export const MASTERY_THRESHOLD = 0.8;
+
+export function getSkill(id: string): Skill | undefined {
+  return SKILLS.find((s) => s.id === id);
+}
+
+export const ALL_QUESTIONS: Record<string, { question: Question; skillId: string }> =
+  Object.fromEntries(
+    SKILLS.flatMap((s) => s.questions.map((q) => [q.id, { question: q, skillId: s.id }])),
+  );

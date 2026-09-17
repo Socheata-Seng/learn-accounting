@@ -4,6 +4,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-soft: var(--wrong-soft);
+  --color-gold: var(--gold);
+  --color-streak: var(--streak);
+  --color-ink: var(--ink);
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --shadow-pop: 0 4px 0 0 var(--pop-shadow);
+  --shadow-card: 0 2px 0 0 var(--border);
+  --animate-pop-in: pop-in 0.25s ease-out;
+  --animate-cheer: cheer 0.5s ease-out;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cheer {
+  0% { transform: scale(0.8) rotate(-6deg); }
+  60% { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@utility btn-pop {
+  box-shadow: 0 4px 0 0 var(--pop-shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--pop-shadow);
+  }
+}
+
+
 /*
  * Design system definition.
  *
@@ -132,6 +170,47 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* ---- AccountingStreak theme (game-like, warm paper + ledger green) ---- */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.985 0.012 95);
+  --foreground: oklch(0.26 0.03 150);
+  --ink: oklch(0.26 0.03 150);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.03 150);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.03 150);
+  --primary: oklch(0.68 0.19 145);
+  --primary-foreground: oklch(0.99 0.01 145);
+  --secondary: oklch(0.95 0.02 150);
+  --secondary-foreground: oklch(0.32 0.05 150);
+  --muted: oklch(0.955 0.012 100);
+  --muted-foreground: oklch(0.55 0.02 150);
+  --accent: oklch(0.93 0.06 190);
+  --accent-foreground: oklch(0.3 0.06 200);
+  --destructive: oklch(0.62 0.21 25);
+  --destructive-foreground: oklch(0.99 0.01 25);
+  --border: oklch(0.9 0.015 120);
+  --input: oklch(0.9 0.015 120);
+  --ring: oklch(0.68 0.19 145);
+  --success: oklch(0.68 0.19 145);
+  --success-foreground: oklch(0.99 0.01 145);
+  --success-soft: oklch(0.94 0.07 145);
+  --wrong: oklch(0.62 0.21 25);
+  --wrong-soft: oklch(0.95 0.05 25);
+  --gold: oklch(0.82 0.16 85);
+  --streak: oklch(0.72 0.19 55);
+  --pop-shadow: oklch(0.82 0.02 120);
+  --sidebar: oklch(0.985 0.012 95);
+  --sidebar-foreground: oklch(0.26 0.03 150);
+  --sidebar-primary: oklch(0.68 0.19 145);
+  --sidebar-primary-foreground: oklch(0.99 0.01 145);
+  --sidebar-accent: oklch(0.93 0.06 190);
+  --sidebar-accent-foreground: oklch(0.3 0.06 200);
+  --sidebar-border: oklch(0.9 0.015 120);
+  --sidebar-ring: oklch(0.68 0.19 145);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -140,5 +219,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 }
+
