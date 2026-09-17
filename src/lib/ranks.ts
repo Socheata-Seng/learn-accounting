@@ -16,8 +16,9 @@ export function rankFor(totalMastery: number) {
   RANKS.forEach((r, i) => {
     if (totalMastery >= r.min) idx = i;
   });
-  const current = RANKS[idx];
-  const next = RANKS[idx + 1];
+  const current = RANKS[idx] as Rank;
+  const next = RANKS[idx + 1] as Rank | undefined;
+
   return {
     name: current.name,
     next: next ? next.name : null,
