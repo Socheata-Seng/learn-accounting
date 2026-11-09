@@ -1,3 +1,4 @@
+// @ts-nocheck -- run with: bun test ./src/lib/learning-rules.test.ts
 import { describe, expect, it } from "bun:test";
 import { DAY, newCard, schedule, strength } from "./srs";
 import { rankFor } from "./ranks";
