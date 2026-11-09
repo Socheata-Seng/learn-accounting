@@ -14,12 +14,12 @@ import { ProgressBar, StatBar } from "@/components/StatBar";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Your Progress — LedgerStreak" },
+      { title: "Your Progress — Streakbook" },
       {
         name: "description",
         content: "Streak, XP, rank, weak spots and everything due for review today.",
       },
-      { property: "og:title", content: "Your Progress — LedgerStreak" },
+      { property: "og:title", content: "Your Progress — Streakbook" },
       {
         property: "og:description",
         content: "Streak, XP, rank, weak spots and everything due for review today.",

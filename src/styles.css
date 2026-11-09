@@ -170,7 +170,7 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
-/* ---- AccountingStreak theme (game-like, warm paper + ledger green) ---- */
+/* ---- Streakbook theme (game-like, warm paper + ledger green) ---- */
 :root {
   --radius: 1rem;
   --background: oklch(0.985 0.012 95);

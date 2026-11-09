@@ -6,12 +6,12 @@ import { LessonSession } from "@/components/LessonSession";
 export const Route = createFileRoute("/review")({
   head: () => ({
     meta: [
-      { title: "Daily Review — LedgerStreak" },
+      { title: "Daily Review — Streakbook" },
       {
         name: "description",
         content: "Spaced-repetition review of the accounting concepts you're about to forget.",
       },
-      { property: "og:title", content: "Daily Review — LedgerStreak" },
+      { property: "og:title", content: "Daily Review — Streakbook" },
       {
         property: "og:description",
         content: "Spaced-repetition review of the accounting concepts you're about to forget.",

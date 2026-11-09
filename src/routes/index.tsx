@@ -14,13 +14,13 @@ import { Mascot } from "@/components/Mascot";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "LedgerStreak — Learn accounting like a game" },
+      { title: "Streakbook — Learn accounting like a game" },
       {
         name: "description",
         content:
           "Master intro financial accounting with bite-size lessons, spaced repetition and daily streaks.",
       },
-      { property: "og:title", content: "LedgerStreak — Learn accounting like a game" },
+      { property: "og:title", content: "Streakbook — Learn accounting like a game" },
       {
         property: "og:description",
         content:
