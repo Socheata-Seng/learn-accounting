@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { getSkill } from "@/data/curriculum";
+import { recordLessonResult } from "@/lib/progress";
 import { LessonSession } from "@/components/LessonSession";
 import { Mascot } from "@/components/Mascot";
 
 export const Route = createFileRoute("/learn/$skillId")({
   head: () => ({
     meta: [
-      { title: "Lesson — LedgerStreak" },
+      { title: "Lesson — Streakbook" },
       { name: "description", content: "A short concept recap followed by practice questions." },
-      { property: "og:title", content: "Lesson — LedgerStreak" },
+      { property: "og:title", content: "Lesson — Streakbook" },
       {
         property: "og:description",
         content: "A short concept recap followed by practice questions.",
@@ -86,6 +87,7 @@ function LessonPage() {
       title={skill.title}
       questions={skill.questions}
       skillIdFor={() => skill.id}
+      onComplete={(c, t) => recordLessonResult(skill.id, c, t)}
       emptyMessage="This skill has no questions yet."
     />
   );

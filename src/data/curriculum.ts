@@ -12,7 +12,7 @@ export const SKILLS: Skill[] = [
   ...placeholderSkills,
 ];
 
-export const MASTERY_THRESHOLD = 0.8;
+export { LESSON_PASS_THRESHOLD as MASTERY_THRESHOLD } from "@/config/learning";
 
 export function getSkill(id: string): Skill | undefined {
   return SKILLS.find((s) => s.id === id);

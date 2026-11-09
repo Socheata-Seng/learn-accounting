@@ -1,4 +1,6 @@
-# Welcome to your Lovable project
+# Streakbook
+
+Learn intro financial accounting with bite-size lessons, spaced repetition and daily streaks.
 
 This project was built with [Lovable](https://lovable.dev).
 

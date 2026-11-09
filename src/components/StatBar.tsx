@@ -7,7 +7,7 @@ export function StatBar() {
     <header className="sticky top-0 z-20 border-b-2 border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
         <Link to="/" className="mr-auto text-lg font-black tracking-tight">
-          Ledger<span className="text-primary">Streak</span>
+          Streak<span className="text-primary">book</span>
         </Link>
         <Stat icon="🔥" value={p.streak} label="streak" tone="text-streak" />
         <Stat icon="⭐" value={p.xp} label="xp" tone="text-gold" />
