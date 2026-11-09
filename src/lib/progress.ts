@@ -124,12 +124,7 @@ export type SkillStatus = "locked" | "unlocked" | "mastered";
 export function skillStatus(p: ProgressState, index: number): SkillStatus {
   const skill = SKILLS[index];
   if (!skill) return "locked";
-  if (index === 0) {
-    return skillMastery(p, skill.id) >= MASTERY_THRESHOLD ? "mastered" : "unlocked";
-  }
-  const prev = SKILLS[index - 1];
-  const prevMastery = prev ? skillMastery(p, prev.id) : 0;
-  if (prevMastery < MASTERY_THRESHOLD) return "locked";
+  // All skills are open: players may pick any lesson in any order.
   return skillMastery(p, skill.id) >= MASTERY_THRESHOLD ? "mastered" : "unlocked";
 }
 
