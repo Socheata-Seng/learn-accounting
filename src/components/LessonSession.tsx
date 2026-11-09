@@ -5,15 +5,18 @@ import { recordAnswer, refillHearts, useProgress, XP_PER_CORRECT } from "@/lib/p
 import { QuestionRenderer, checkAnswer, hasAnswer, initialValue } from "./questions/registry";
 import { ProgressBar } from "./StatBar";
 import { Mascot } from "./Mascot";
+import { LESSON_PASS_THRESHOLD } from "@/config/learning";
 
 interface Props {
   title: string;
   questions: Question[];
   skillIdFor: (q: Question) => string;
   emptyMessage?: string;
+  /** Called once when the session finishes. */
+  onComplete?: (correct: number, total: number) => void;
 }
 
-export function LessonSession({ title, questions, skillIdFor, emptyMessage }: Props) {
+export function LessonSession({ title, questions, skillIdFor, emptyMessage, onComplete }: Props) {
   const progress = useProgress();
   const [index, setIndex] = useState(0);
   const [value, setValue] = useState<unknown>(() =>
@@ -67,8 +70,16 @@ export function LessonSession({ title, questions, skillIdFor, emptyMessage }: Pr
           <Mascot mood="cheer" className="mx-auto" />
           <h2 className="text-2xl font-black text-success">Session complete!</h2>
           <p className="font-bold">
-            {correctCount} / {questions.length} correct · +{correctCount * XP_PER_CORRECT} XP
+            {correctCount} / {questions.length} correct ({Math.round((correctCount / questions.length) * 100)}%) · +
+            {correctCount * XP_PER_CORRECT} XP
           </p>
+          {onComplete && (
+            <p className="text-sm font-semibold text-foreground/80">
+              {correctCount / questions.length >= LESSON_PASS_THRESHOLD
+                ? "Skill mastered — the next skill is unlocked!"
+                : `Score ${Math.round(LESSON_PASS_THRESHOLD * 100)}% or more to master this skill. Retry anytime.`}
+            </p>
+          )}
           <Link
             to="/"
             className="btn-pop inline-block rounded-2xl bg-primary px-6 py-3 font-extrabold text-primary-foreground"
@@ -90,6 +101,7 @@ export function LessonSession({ title, questions, skillIdFor, emptyMessage }: Pr
     }
     const next = index + 1;
     if (next >= questions.length) {
+      onComplete?.(correctCount, questions.length);
       setDone(true);
       return;
     }

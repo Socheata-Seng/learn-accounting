@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SKILLS } from "@/data/curriculum";
 import {
   dueQuestionIds,
+  bestScore,
   skillMastery,
   skillStatus,
   totalMastery,
@@ -106,6 +107,12 @@ function Home() {
                   <div className="mt-2">
                     <ProgressBar value={mastery} />
                   </div>
+                  {!skill.placeholder && (
+                    <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                      Strength {Math.round(mastery * 100)}% · Best score{" "}
+                      {Math.round(bestScore(p, skill.id) * 100)}%
+                    </p>
+                  )}
                 </div>
                 <div className="shrink-0 text-xs font-black uppercase text-muted-foreground">
                   {skill.placeholder
@@ -114,7 +121,7 @@ function Home() {
                       ? "Locked"
                       : status === "mastered"
                         ? "Mastered"
-                        : `${Math.round(mastery * 100)}%`}
+                        : "Open"}
                 </div>
               </div>
             );

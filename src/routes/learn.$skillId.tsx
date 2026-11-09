@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { getSkill } from "@/data/curriculum";
+import { recordLessonResult } from "@/lib/progress";
 import { LessonSession } from "@/components/LessonSession";
 import { Mascot } from "@/components/Mascot";
 
@@ -86,6 +87,7 @@ function LessonPage() {
       title={skill.title}
       questions={skill.questions}
       skillIdFor={() => skill.id}
+      onComplete={(c, t) => recordLessonResult(skill.id, c, t)}
       emptyMessage="This skill has no questions yet."
     />
   );

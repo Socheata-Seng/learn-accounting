@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { ALL_QUESTIONS, MASTERY_THRESHOLD, SKILLS } from "@/data/curriculum";
+import { ALL_QUESTIONS, SKILLS } from "@/data/curriculum";
+import { LESSON_PASS_THRESHOLD, MISTAKE_EXIT_STREAK } from "@/config/learning";
 import { isDue, newCard, schedule, strength } from "./srs";
 import type { ProgressState } from "./types";
 
@@ -23,6 +24,7 @@ function defaultState(): ProgressState {
     lastPracticeDay: null,
     cards: {},
     mistakes: [],
+    bestScores: {},
   };
 }
 
@@ -73,8 +75,11 @@ export function recordAnswer(questionId: string, skillId: string, correct: boole
     let mistakes = prev.mistakes;
     if (!correct) {
       mistakes = mistakes.includes(questionId) ? mistakes : [...mistakes, questionId];
-    } else if (mistakes.includes(questionId) && (cards[questionId]?.correctStreak ?? 0) >= 2) {
-      // Leaves the mistake deck only after 2 correct answers in a row.
+    } else if (
+      mistakes.includes(questionId) &&
+      (cards[questionId]?.correctStreak ?? 0) >= MISTAKE_EXIT_STREAK
+    ) {
+      // Leaves the mistake deck only after MISTAKE_EXIT_STREAK correct answers in a row.
       mistakes = mistakes.filter((id) => id !== questionId);
     }
 
@@ -96,6 +101,21 @@ export function recordAnswer(questionId: string, skillId: string, correct: boole
         !correct && prev.heartsEnabled ? Math.max(0, prev.hearts - 1) : prev.hearts,
     };
   });
+}
+
+/** Store the best lesson score (correct / total) for a skill. */
+export function recordLessonResult(skillId: string, correct: number, total: number) {
+  if (total <= 0) return;
+  const score = correct / total;
+  set((prev) => {
+    const best = prev.bestScores?.[skillId] ?? 0;
+    if (score <= best) return prev;
+    return { ...prev, bestScores: { ...prev.bestScores, [skillId]: score } };
+  });
+}
+
+export function bestScore(p: ProgressState, skillId: string): number {
+  return p.bestScores?.[skillId] ?? 0;
 }
 
 export function toggleHearts() {
@@ -124,16 +144,16 @@ export type SkillStatus = "locked" | "unlocked" | "mastered";
 export function skillStatus(p: ProgressState, index: number): SkillStatus {
   const skill = SKILLS[index];
   if (!skill) return "locked";
-  // All skills are open: players may pick any lesson in any order.
-  return skillMastery(p, skill.id) >= MASTERY_THRESHOLD ? "mastered" : "unlocked";
+  if (bestScore(p, skill.id) >= LESSON_PASS_THRESHOLD) return "mastered";
+  if (index === 0) return "unlocked";
+  const prev = SKILLS[index - 1];
+  return prev && bestScore(p, prev.id) >= LESSON_PASS_THRESHOLD ? "unlocked" : "locked";
 }
 
 export function totalMastery(p: ProgressState): number {
-  const playable = SKILLS.filter((s) => s.questions.length > 0);
-  if (!playable.length) return 0;
-  return (
-    playable.reduce((sum, s) => sum + skillMastery(p, s.id), 0) / SKILLS.length
-  );
+  // Average across every skill; unstarted / unauthored skills count as 0.
+  if (!SKILLS.length) return 0;
+  return SKILLS.reduce((sum, s) => sum + skillMastery(p, s.id), 0) / SKILLS.length;
 }
 
 export function dueQuestionIds(p: ProgressState, now = Date.now()): string[] {
@@ -148,7 +168,6 @@ export function dueQuestionIds(p: ProgressState, now = Date.now()): string[] {
 export function weakSpots(p: ProgressState, limit = 3) {
   return SKILLS.filter((s) => s.questions.length > 0)
     .map((s) => ({ skill: s, mastery: skillMastery(p, s.id) }))
-    .filter((x) => x.mastery < MASTERY_THRESHOLD)
     .sort((a, b) => a.mastery - b.mastery)
     .slice(0, limit);
 }

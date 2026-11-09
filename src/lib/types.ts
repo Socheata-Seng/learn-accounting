@@ -66,7 +66,7 @@ export interface Skill {
 export interface CardState {
   id: string;
   skillId: string;
-  box: number; // 1..5 Leitner box
+  box: number; // 0 = unseen, 1..5 Leitner box
   due: number; // epoch ms
   correctStreak: number;
   lapses: number;
@@ -83,4 +83,6 @@ export interface ProgressState {
   lastPracticeDay: string | null;
   cards: Record<string, CardState>;
   mistakes: string[];
+  /** Best lesson score (0..1) per skill id. */
+  bestScores: Record<string, number>;
 }
