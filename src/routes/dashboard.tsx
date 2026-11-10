@@ -14,6 +14,8 @@ import { ProgressBar, StatBar } from "@/components/StatBar";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Your Progress — Streakbook" },
       {
         name: "description",

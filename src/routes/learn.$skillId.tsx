@@ -8,6 +8,8 @@ import { Mascot } from "@/components/Mascot";
 export const Route = createFileRoute("/learn/$skillId")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Lesson — Streakbook" },
       { name: "description", content: "A short concept recap followed by practice questions." },
       { property: "og:title", content: "Lesson — Streakbook" },

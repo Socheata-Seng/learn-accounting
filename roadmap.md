@@ -1,0 +1,3 @@
+- [x] Add quiet browser-generated answer and completion sounds.
+- [x] Add a persistent speaker toggle to the top bar and lesson header.
+- [x] Verify sound triggers, mute persistence, and lesson completion.

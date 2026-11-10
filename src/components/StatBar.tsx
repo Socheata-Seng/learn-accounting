@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useProgress } from "@/lib/progress";
+import { SoundToggle } from "./SoundToggle";
 
 export function StatBar() {
   const p = useProgress();
@@ -14,6 +15,7 @@ export function StatBar() {
         {p.heartsEnabled && (
           <Stat icon="❤️" value={p.hearts} label="hearts" tone="text-destructive" />
         )}
+        <SoundToggle />
       </div>
     </header>
   );

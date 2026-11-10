@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Generate optional lesson sounds in the browser-only sound utility, called exclusively by interaction handlers; keep its saved mute preference separate from learning progress so audio never changes scoring or scheduling.

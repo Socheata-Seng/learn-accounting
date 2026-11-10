@@ -6,6 +6,8 @@ import { QuestionRenderer, checkAnswer, hasAnswer, initialValue } from "./questi
 import { ProgressBar } from "./StatBar";
 import { Mascot } from "./Mascot";
 import { LESSON_PASS_THRESHOLD } from "@/config/learning";
+import { playSound } from "@/lib/sounds";
+import { SoundToggle } from "./SoundToggle";
 
 interface Props {
   title: string;
@@ -94,6 +96,7 @@ export function LessonSession({ title, questions, skillIdFor, emptyMessage, onCo
   const submit = () => {
     if (!checked) {
       const ok = checkAnswer(question, value);
+      playSound(ok ? "correct" : "wrong");
       recordAnswer(question.id, skillIdFor(question), ok);
       if (ok) setCorrectCount((c) => c + 1);
       setChecked(true);
@@ -101,6 +104,7 @@ export function LessonSession({ title, questions, skillIdFor, emptyMessage, onCo
     }
     const next = index + 1;
     if (next >= questions.length) {
+      playSound("complete");
       onComplete?.(correctCount, questions.length);
       setDone(true);
       return;
@@ -170,7 +174,8 @@ function Shell({ title, children }: { title: string; children: React.ReactNode }
         >
           ✕
         </Link>
-        <h1 className="text-lg font-black">{title}</h1>
+        <h1 className="min-w-0 flex-1 text-lg font-black">{title}</h1>
+        <SoundToggle />
       </div>
       {children}
     </main>
