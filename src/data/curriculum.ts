@@ -2,6 +2,8 @@ import type { Question, Skill } from "@/lib/types";
 import { accountingEquation } from "./skills/accounting-equation";
 import { debitCredit } from "./skills/debit-credit";
 import { journalEntries } from "./skills/journal-entries";
+import { tAccounts } from "./skills/t-accounts";
+import { trialBalance } from "./skills/trial-balance";
 import { placeholderSkills } from "./skills/placeholders";
 
 /** Ordered skill tree. Order defines unlock sequence. */
@@ -9,6 +11,8 @@ export const SKILLS: Skill[] = [
   accountingEquation,
   debitCredit,
   journalEntries,
+  tAccounts,
+  trialBalance,
   ...placeholderSkills,
 ];
 

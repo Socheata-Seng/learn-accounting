@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Generate optional lesson sounds in the browser-only sound utility, called exclusively by interaction handlers; keep its saved mute preference separate from learning progress so audio never changes scoring or scheduling.
+- Author each skill in its own curriculum data module using existing question types; registering it in the ordered curriculum automatically integrates lessons, unlocking, and review without component changes.

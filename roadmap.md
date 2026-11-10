@@ -1,3 +1,5 @@
 - [x] Add quiet browser-generated answer and completion sounds.
 - [x] Add a persistent speaker toggle to the top bar and lesson header.
 - [x] Verify sound triggers, mute persistence, and lesson completion.
+- [ ] Author 10 questions, a recap, and a worked example for T-Accounts and Trial Balance.
+- [ ] Verify accounting answers, curriculum integration, unlocking, and review through tests and completed lessons.
