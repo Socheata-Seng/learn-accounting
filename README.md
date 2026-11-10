@@ -2,7 +2,7 @@
 
 Streakbook helps business students learn and remember introductory accounting, like Duolingo. Short lessons, daily review and game rewards help concepts stick instead of being forgotten after a week.
 
-**Try it:** [https://learn-accounting.lovable.app/]
+**Try it:** [https://streakbook-accounting.lovable.app/]
 
 ## How to use the app
 
