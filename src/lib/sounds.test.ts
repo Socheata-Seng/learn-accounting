@@ -11,7 +11,8 @@ describe("gentle sound effects", () => {
     });
   }
   it("keeps each sine tone at a low volume", () => {
-    expect(SOUND_VOLUME).toBe(0.035);
+    expect(SOUND_VOLUME).toBe(0.09);
+    expect(SOUND_VOLUME).toBeLessThan(0.15);
   });
   it("persists mute and unmute independently of progress", () => {
     const storage = new Map();
