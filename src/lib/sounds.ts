@@ -15,7 +15,7 @@ type AudioContextCtor = typeof AudioContext;
 /** Safari and older desktop browsers only expose the webkit-prefixed name. */
 function audioContextCtor(): AudioContextCtor | undefined {
   if (typeof window === "undefined") return undefined;
-  const w = window as Window & { webkitAudioContext?: AudioContextCtor };
+  const w = window as unknown as { AudioContext?: AudioContextCtor; webkitAudioContext?: AudioContextCtor };
   return w.AudioContext ?? w.webkitAudioContext;
 }
 
