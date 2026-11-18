@@ -9,6 +9,7 @@ import {
   useProgress,
 } from "@/lib/progress";
 import { rankFor } from "@/lib/ranks";
+import { playSound } from "@/lib/sounds";
 import { ProgressBar, StatBar } from "@/components/StatBar";
 
 export const Route = createFileRoute("/dashboard")({
@@ -102,6 +103,12 @@ function Dashboard() {
             className="btn-pop w-full rounded-2xl border-2 border-border px-4 py-3 text-left font-bold hover:bg-muted"
           >
             Hearts (lives): {p.heartsEnabled ? "On" : "Off"}
+          </button>
+          <button
+            onClick={() => playSound("correct")}
+            className="btn-pop w-full rounded-2xl border-2 border-border px-4 py-3 text-left font-bold hover:bg-muted"
+          >
+            Play test sound
           </button>
           <button
             onClick={() => {
