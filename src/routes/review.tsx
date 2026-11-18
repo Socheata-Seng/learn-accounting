@@ -1,6 +1,7 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ALL_QUESTIONS } from "@/data/curriculum";
-import { dueQuestionIds, useProgress } from "@/lib/progress";
+import { dueQuestionIds, getProgress } from "@/lib/progress";
 import { LessonSession } from "@/components/LessonSession";
 
 export const Route = createFileRoute("/review")({
@@ -24,16 +25,24 @@ export const Route = createFileRoute("/review")({
 });
 
 function ReviewPage() {
-  const p = useProgress();
-  const ids = dueQuestionIds(p).slice(0, 20);
-  const items = ids.map((id) => ALL_QUESTIONS[id]).filter(Boolean) as Array<
-    NonNullable<(typeof ALL_QUESTIONS)[string]>
-  >;
+  // Snapshot the due list once per session (after hydration) so answering a
+  // question doesn't reshuffle, skip or duplicate the remaining questions.
+  const [ids, setIds] = useState<string[] | null>(null);
+  useEffect(() => {
+    setIds(dueQuestionIds(getProgress()).slice(0, 20));
+  }, []);
+
+  if (ids === null) {
+    return <main className="mx-auto max-w-2xl px-4 pt-6 text-sm font-bold text-muted-foreground">Loading review…</main>;
+  }
+
+  const questions = ids.map((id) => ALL_QUESTIONS[id]?.question).filter((q) => q !== undefined);
 
   return (
     <LessonSession
+      key={ids.join("|")}
       title="Daily Review"
-      questions={items.map((i) => i.question)}
+      questions={questions}
       skillIdFor={(q) => ALL_QUESTIONS[q.id]?.skillId ?? ""}
       emptyMessage="Nothing due right now — finish a lesson and items will come back for review."
     />

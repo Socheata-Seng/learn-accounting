@@ -65,6 +65,11 @@ export function useProgress(): ProgressState {
   return useSyncExternalStore(subscribe, load, () => SERVER_SNAPSHOT);
 }
 
+/** Current progress, read once (not reactive). */
+export function getProgress(): ProgressState {
+  return load();
+}
+
 /* ---------------- actions ---------------- */
 
 export function recordAnswer(questionId: string, skillId: string, correct: boolean) {
