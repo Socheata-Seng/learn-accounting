@@ -4,6 +4,8 @@ import { debitCredit } from "./skills/debit-credit";
 import { journalEntries } from "./skills/journal-entries";
 import { tAccounts } from "./skills/t-accounts";
 import { trialBalance } from "./skills/trial-balance";
+import { adjustingEntries } from "./skills/adjusting-entries";
+import { closingEntries } from "./skills/closing-entries";
 import { placeholderSkills } from "./skills/placeholders";
 
 /** Ordered skill tree. Order defines unlock sequence. */
@@ -13,6 +15,8 @@ export const SKILLS: Skill[] = [
   journalEntries,
   tAccounts,
   trialBalance,
+  adjustingEntries,
+  closingEntries,
   ...placeholderSkills,
 ];
 

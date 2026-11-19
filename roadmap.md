@@ -3,3 +3,5 @@
 - [x] Verify sound triggers, mute persistence, and lesson completion.
 - [x] Author 10 questions, a recap, and a worked example for T-Accounts and Trial Balance.
 - [x] Verify accounting answers, curriculum integration, unlocking, and review through tests and completed lessons.
+- [x] Author Adjusting Entries and Closing Entries with 10 questions, a recap, and a worked example each.
+- [x] Verify both new lessons, accounting answers, unlocking, and Daily Review.
