@@ -5,6 +5,8 @@ import { tAccounts } from "../data/skills/t-accounts";
 import { trialBalance } from "../data/skills/trial-balance";
 import { adjustingEntries } from "../data/skills/adjusting-entries";
 import { closingEntries } from "../data/skills/closing-entries";
+import { incomeStatement } from "../data/skills/income-statement";
+import { balanceSheet } from "../data/skills/balance-sheet";
 import { checkAnswer, hasAnswer } from "../components/questions/registry";
 import { dueQuestionIds, recordAnswer, resetProgress, skillStatus } from "./progress";
 import { DAY, newCard, schedule } from "./srs";
@@ -28,11 +30,11 @@ describe("skills 4 and 5 content", () => {
     });
   }
 
-  it("all question IDs remain unique and only skills 8–11 remain placeholders", () => {
+  it("all question IDs remain unique and only skills 10–11 remain placeholders", () => {
     const ids = SKILLS.flatMap((s) => s.questions.map((q) => q.id));
     expect(new Set(ids).size).toBe(ids.length);
     expect(SKILLS.filter((s) => s.placeholder).map((s) => s.id)).toEqual([
-      "income-statement", "balance-sheet", "cash-flow", "ratio-analysis",
+      "cash-flow", "ratio-analysis",
     ]);
   });
 
@@ -96,7 +98,15 @@ describe("new skill learning integration", () => {
     expect(skillStatus({ ...base, bestScores: { "adjusting-entries": 0.7 } }, 6)).toBe("locked");
     expect(skillStatus({ ...base, bestScores: { "adjusting-entries": 0.8 } }, 6)).toBe("unlocked");
   });
-  for (const skill of [tAccounts, trialBalance, adjustingEntries, closingEntries]) {
+  it("Income Statement unlocks at an 80% Closing Entries score, not 70%", () => {
+    expect(skillStatus({ ...base, bestScores: { "closing-entries": 0.7 } }, 7)).toBe("locked");
+    expect(skillStatus({ ...base, bestScores: { "closing-entries": 0.8 } }, 7)).toBe("unlocked");
+  });
+  it("Balance Sheet unlocks at an 80% Income Statement score, not 70%", () => {
+    expect(skillStatus({ ...base, bestScores: { "income-statement": 0.7 } }, 8)).toBe("locked");
+    expect(skillStatus({ ...base, bestScores: { "income-statement": 0.8 } }, 8)).toBe("unlocked");
+  });
+  for (const skill of [tAccounts, trialBalance, adjustingEntries, closingEntries, incomeStatement, balanceSheet]) {
     it(`${skill.id} cards use the unchanged Leitner schedule and review queue`, () => {
       const q = skill.questions[0];
       const card = schedule(newCard(q.id, skill.id), true, 0);
@@ -189,6 +199,51 @@ describe("skills 6 and 7 content", () => {
     "ce-8": `$${(10000 + 8000 - 5000 - 1200).toLocaleString("en-US")}`,
     "ce-9": "Cash and Accounts Payable",
     "ce-10": "Close revenues and expenses to Income Summary; close Income Summary to Retained Earnings; close Dividends to Retained Earnings",
+  };
+  for (const [id, answer] of Object.entries(choices)) {
+    it(`${id} selects the accounting-correct answer`, () => {
+      const q = ALL_QUESTIONS[id].question;
+      expect(q.options[q.answer]).toBe(answer);
+    });
+  }
+});
+
+describe("skills 8 and 9 content", () => {
+  for (const [index, skill] of [[7, incomeStatement], [8, balanceSheet]]) {
+    it(`${skill.id} registers exactly 10 playable questions in the correct position`, () => {
+      expect(SKILLS[index]).toBe(skill);
+      expect(skill.placeholder).toBeUndefined();
+      expect(skill.questions).toHaveLength(10);
+      for (const q of skill.questions) {
+        expect(ALL_QUESTIONS[q.id]).toEqual({ question: q, skillId: skill.id });
+        expect(hasAnswer(q, q.answer)).toBe(true);
+        expect(checkAnswer(q, q.answer)).toBe(true);
+        expect(checkAnswer(q, (q.answer + 1) % q.options.length)).toBe(false);
+      }
+    });
+  }
+  const money = (n) => `$${n.toLocaleString("en-US")}`;
+  const choices = {
+    "is-1": "Revenues, expenses, and net income or loss for a period",
+    "is-2": "For the Month Ended December 31",
+    "is-3": "Service Revenue and Rent Expense",
+    "is-4": money(15000 - 6000 - 2000 - 1000),
+    "is-5": `Net loss of ${money(2000 + 3200 - 4500)}`,
+    "is-6": money(10000 - 6000),
+    "is-7": "Service Revenue increases by $2,000",
+    "is-8": money(8000 - 3000 - 500),
+    "is-9": money(9000 - 2500 - 1500 - 500),
+    "is-10": "Net income is overstated by $800",
+    "bs-1": "Assets, liabilities, and stockholders' equity at a date",
+    "bs-2": "December 31, 2026",
+    "bs-3": "Accounts Receivable",
+    "bs-4": "Salaries and Wages Payable",
+    "bs-5": money(15000 - 4000),
+    "bs-6": money(4000 + 2000 + 500 + 10000 - 2500),
+    "bs-7": money(25000 - 9000 - 10000),
+    "bs-8": money(3000 + 2000 - 500),
+    "bs-9": "Total assets stay the same",
+    "bs-10": "Cash increases $1,800 and current liabilities increase $1,800",
   };
   for (const [id, answer] of Object.entries(choices)) {
     it(`${id} selects the accounting-correct answer`, () => {

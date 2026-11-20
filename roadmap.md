@@ -5,3 +5,5 @@
 - [x] Verify accounting answers, curriculum integration, unlocking, and review through tests and completed lessons.
 - [x] Author Adjusting Entries and Closing Entries with 10 questions, a recap, and a worked example each.
 - [x] Verify both new lessons, accounting answers, unlocking, and Daily Review.
+- [x] Author Income Statement and Balance Sheet with recaps, worked examples, and 10 questions each.
+- [x] Verify all new questions, lesson completion, unlocking, and review on phone and desktop.
