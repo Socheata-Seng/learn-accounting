@@ -2,7 +2,7 @@ import type { Skill } from "@/lib/types";
 
 /**
  * PLACEHOLDER CONTENT ---------------------------------------------------
- * Skills 10-11 are structured but not yet authored. To ship one:
+ * Skill 11 are structured but not yet authored. To ship one:
  *  1. Replace `recap` / `workedExample` with real text.
  *  2. Add 8-12 questions using the Question union in src/lib/types.ts.
  *  3. Delete `placeholder: true` — the node unlocks automatically.
@@ -21,6 +21,5 @@ function stub(id: string, title: string, blurb: string, icon: string): Skill {
 }
 
 export const placeholderSkills: Skill[] = [
-  stub("cash-flow", "Cash Flow Statement", "Operating, investing, financing", "💧"),
   stub("ratio-analysis", "Ratio Analysis", "Liquidity, solvency, profitability", "🔍"),
 ];

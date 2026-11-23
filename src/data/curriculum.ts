@@ -8,6 +8,7 @@ import { adjustingEntries } from "./skills/adjusting-entries";
 import { closingEntries } from "./skills/closing-entries";
 import { incomeStatement } from "./skills/income-statement";
 import { balanceSheet } from "./skills/balance-sheet";
+import { cashFlow } from "./skills/cash-flow";
 import { placeholderSkills } from "./skills/placeholders";
 
 /** Ordered skill tree. Order defines unlock sequence. */
@@ -21,6 +22,7 @@ export const SKILLS: Skill[] = [
   closingEntries,
   incomeStatement,
   balanceSheet,
+  cashFlow,
   ...placeholderSkills,
 ];
 

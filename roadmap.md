@@ -6,4 +6,4 @@
 - [x] Author Adjusting Entries and Closing Entries with 10 questions, a recap, and a worked example each.
 - [x] Verify both new lessons, accounting answers, unlocking, and Daily Review.
 - [x] Author Income Statement and Balance Sheet with recaps, worked examples, and 10 questions each.
-- [x] Verify all new questions, lesson completion, unlocking, and review on phone and desktop.
+- [x] Verify all new questions, lesson completion, unlocking, and review on phone and desktop.- [x] Author Cash Flow Statement (skill 10) with recap, worked example, and 10 questions.

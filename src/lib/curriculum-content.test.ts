@@ -7,6 +7,7 @@ import { adjustingEntries } from "../data/skills/adjusting-entries";
 import { closingEntries } from "../data/skills/closing-entries";
 import { incomeStatement } from "../data/skills/income-statement";
 import { balanceSheet } from "../data/skills/balance-sheet";
+import { cashFlow } from "../data/skills/cash-flow";
 import { checkAnswer, hasAnswer } from "../components/questions/registry";
 import { dueQuestionIds, recordAnswer, resetProgress, skillStatus } from "./progress";
 import { DAY, newCard, schedule } from "./srs";
@@ -34,7 +35,7 @@ describe("skills 4 and 5 content", () => {
     const ids = SKILLS.flatMap((s) => s.questions.map((q) => q.id));
     expect(new Set(ids).size).toBe(ids.length);
     expect(SKILLS.filter((s) => s.placeholder).map((s) => s.id)).toEqual([
-      "cash-flow", "ratio-analysis",
+      "ratio-analysis",
     ]);
   });
 
@@ -244,6 +245,35 @@ describe("skills 8 and 9 content", () => {
     "bs-8": money(3000 + 2000 - 500),
     "bs-9": "Total assets stay the same",
     "bs-10": "Cash increases $1,800 and current liabilities increase $1,800",
+  };
+  for (const [id, answer] of Object.entries(choices)) {
+    it(`${id} selects the accounting-correct answer`, () => {
+      const q = ALL_QUESTIONS[id].question;
+      expect(q.options[q.answer]).toBe(answer);
+    });
+  }
+});
+describe("skill 10 content", () => {
+  it("cash-flow registers 10 playable questions at position 10 and unlocks at 80%", () => {
+    expect(SKILLS[9]).toBe(cashFlow);
+    expect(cashFlow.placeholder).toBeUndefined();
+    expect(cashFlow.questions).toHaveLength(10);
+    for (const q of cashFlow.questions) {
+      expect(ALL_QUESTIONS[q.id]).toEqual({ question: q, skillId: "cash-flow" });
+      expect(checkAnswer(q, q.answer)).toBe(true);
+      expect(checkAnswer(q, (q.answer + 1) % q.options.length)).toBe(false);
+    }
+    const base = { version: 1, xp: 0, hearts: 5, heartsEnabled: false, heartsRefilledOn: "2026-01-01", streak: 0, lastPracticeDay: null, cards: {}, mistakes: [], bestScores: {} };
+    expect(skillStatus({ ...base, bestScores: { "balance-sheet": 0.7 } }, 9)).toBe("locked");
+    expect(skillStatus({ ...base, bestScores: { "balance-sheet": 0.8 } }, 9)).toBe("unlocked");
+  });
+  const money = (n) => `$${n.toLocaleString("en-US")}`;
+  const choices = {
+    "cf-2": "Operating", "cf-3": "Investing", "cf-4": "Financing",
+    "cf-5": "Issuing common stock for cash",
+    "cf-6": `${money(8000 - 5000 + 2000)} increase`,
+    "cf-7": money(3000 + 4500), "cf-8": money(10000 + 2000),
+    "cf-9": money(6000 - 1500), "cf-10": money(5000 + 700),
   };
   for (const [id, answer] of Object.entries(choices)) {
     it(`${id} selects the accounting-correct answer`, () => {
